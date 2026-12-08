@@ -84,7 +84,7 @@ export class CentripetalForce implements Force {
    * @returns forces.
    */
   getForces(bodies: CelestialBody[]): Vector3[] {
-    // TODO: mv^2/r sin or cos thetha?
+    // TODO(#59): Clarify the force calculation for non-tangential velocity.
     return bodies.map((body) => {
       const directionVector = this.center.clone()
         .sub(body.position);
