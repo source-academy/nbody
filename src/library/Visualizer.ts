@@ -154,8 +154,6 @@ export class RealTimeVisualizer implements Visualizer {
     if (element === null) {
       return;
     }
-    // const width = element.clientWidth;
-    // const height = element.clientHeight;
     let maxWidth = 0;
     let maxHeight = 0;
     this.simulation.universes.forEach((u) => u.currState.bodies.forEach((b) => {
@@ -560,34 +558,12 @@ export class RealTimeVisualizer3D implements Visualizer {
       this.addControls(element);
     }
 
-    // const earthDiv = document.createElement('div');
-    // earthDiv.className = 'label';
-    // earthDiv.textContent = 'Earthhgkjfdghkjfgh';
-    // earthDiv.style.backgroundColor = 'transparent';
-    // earthDiv.style.color = 'white';
-    // earthDiv.style.fontFamily = 'sans-serif';
-    // earthDiv.style.background = 'rgba(0, 0, 0, 0.6)';
-
-    // const earthLabel = new CSS2DObject(earthDiv);
-    // earthLabel.position.set(0, 0, 0);
-    // earthLabel.center.set(0, 1);
-    // // arr[0].add(earthLabel);
-    // earthLabel.layers.set(0);
-    // const labelRenderer = new CSS2DRenderer();
-    // labelRenderer.setSize(width, height);
-    // labelRenderer.domElement.style.position = 'absolute';
-    // labelRenderer.domElement.style.top = '0px';
-    // element.appendChild(labelRenderer.domElement);
-
     const orbitControls = new OrbitControls(camera, renderer.domElement);
     orbitControls.listenToKeyEvents(window);
     orbitControls.update();
-
     const axesHelper = new THREE.AxesHelper(width);
     this.scene.add(axesHelper);
     const viewHelper = new ViewHelper(camera, renderer.domElement);
-
-    // var m: Map<string, THREE.LineSegments> = new Map();
     let arr: THREE.Group[] = [];
 
     this.simulation.universes.forEach((u) => {
@@ -631,11 +607,9 @@ export class RealTimeVisualizer3D implements Visualizer {
         this.scene!.add(group);
         group.position.copy(b.position.clone()
           .multiplyScalar(scale));
-        // m.set(u.label + " " + b.label, line);
         arr.push(group);
       });
     });
-    // arr[0].add(earthLabel)
 
     const timePerFrame = 1000 / this.simulation.maxFrameRate;
     let lastSimTimestampMs = performance.now();
@@ -667,7 +641,6 @@ export class RealTimeVisualizer3D implements Visualizer {
         renderer.clear();
         renderer.render(this.scene!, camera);
         viewHelper.render(renderer);
-        // labelRenderer.render(scene, camera);
         orbitControls.update();
         return;
       }
@@ -678,7 +651,6 @@ export class RealTimeVisualizer3D implements Visualizer {
         renderer.clear();
         renderer.render(this.scene!, camera);
         viewHelper.render(renderer);
-        // labelRenderer.render(scene, camera);
         orbitControls.update();
         return;
       }
@@ -711,7 +683,6 @@ export class RealTimeVisualizer3D implements Visualizer {
       renderer.clear();
       renderer.render(this.scene!, camera);
       viewHelper.render(renderer);
-      // labelRenderer.render(scene, camera);
       orbitControls.update();
     };
 
@@ -897,7 +868,6 @@ export class RecordingVisualizer implements Visualizer {
     if (this.simulation.controller === 'ui') {
       this.addControls(element);
     }
-
 
     if (this.simulation.showDebugInfo) {
       this.stats = new Stats();
@@ -1169,34 +1139,12 @@ export class RecordingVisualizer3D implements Visualizer {
     renderer.autoClear = false;
     element.appendChild(renderer.domElement);
 
-    // const earthDiv = document.createElement('div');
-    // earthDiv.className = 'label';
-    // earthDiv.textContent = 'Earthhgkjfdghkjfgh';
-    // earthDiv.style.backgroundColor = 'transparent';
-    // earthDiv.style.color = 'white';
-    // earthDiv.style.fontFamily = 'sans-serif';
-    // earthDiv.style.background = 'rgba(0, 0, 0, 0.6)';
-
-    // const earthLabel = new CSS2DObject(earthDiv);
-    // earthLabel.position.set(0, 0, 0);
-    // earthLabel.center.set(0, 1);
-    // // arr[0].add(earthLabel);
-    // earthLabel.layers.set(0);
-    // const labelRenderer = new CSS2DRenderer();
-    // labelRenderer.setSize(width, height);
-    // labelRenderer.domElement.style.position = 'absolute';
-    // labelRenderer.domElement.style.top = '0px';
-    // element.appendChild(labelRenderer.domElement);
-
     const orbitControls = new OrbitControls(camera, renderer.domElement);
     orbitControls.listenToKeyEvents(window);
     orbitControls.update();
-
     const axesHelper = new THREE.AxesHelper(width);
     this.scene.add(axesHelper);
     const viewHelper = new ViewHelper(camera, renderer.domElement);
-
-    // var m: Map<string, THREE.LineSegments> = new Map();
     let arr: THREE.Group[] = [];
 
     this.simulation.universes.forEach((u) => {
@@ -1240,11 +1188,9 @@ export class RecordingVisualizer3D implements Visualizer {
         this.scene!.add(group);
         group.position.copy(b.position.clone()
           .multiplyScalar(scale));
-        // m.set(u.label + " " + b.label, line);
         arr.push(group);
       });
     });
-    // arr[0].add(earthLabel)
 
     if (this.simulation.showDebugInfo) {
       this.stats = new Stats();
@@ -1284,7 +1230,6 @@ export class RecordingVisualizer3D implements Visualizer {
         renderer.clear();
         renderer.render(this.scene!, camera);
         viewHelper.render(renderer);
-        // labelRenderer.render(scene, camera);
         orbitControls.update();
         return;
       }
@@ -1333,7 +1278,6 @@ export class RecordingVisualizer3D implements Visualizer {
       renderer.clear();
       renderer.render(this.scene!, camera);
       viewHelper.render(renderer);
-      // labelRenderer.render(scene, camera);
       orbitControls.update();
     };
 
